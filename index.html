@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mortgage Repayment Calculator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="calculator-wrapper">
+            <div class="form-section">
+                <header>
+                    <h1>Mortgage Calculator</h1>
+                </header>
+                
+                <form id="mortgage-form" novalidate>
+                    <fieldset class="mortgage-type">
+                        <legend>Mortgage Type</legend>
+                        
+                        <div class="radio-group">
+                            <label class="radio-label">
+                                <input 
+                                    type="radio" 
+                                    name="mortgageType" 
+                                    value="repayment" 
+                                    checked
+                                    aria-describedby="repayment-desc"
+                                >
+                                <span class="radio-custom"></span>
+                                <span class="radio-text">Repayment</span>
+                            </label>
+                            <p id="repayment-desc" class="sr-only">Repayment mortgage includes both capital and interest</p>
+                            
+                            <label class="radio-label">
+                                <input 
+                                    type="radio" 
+                                    name="mortgageType" 
+                                    value="interestOnly"
+                                    aria-describedby="interest-desc"
+                                >
+                                <span class="radio-custom"></span>
+                                <span class="radio-text">Interest Only</span>
+                            </label>
+                            <p id="interest-desc" class="sr-only">Interest only mortgage covers only the interest payments</p>
+                        </div>
+                    </fieldset>
+                    
+                    <div class="form-group">
+                        <label for="amount">Mortgage Amount (£)</label>
+                        <div class="input-wrapper">
+                            <input 
+                                type="number" 
+                                id="amount" 
+                                name="amount" 
+                                placeholder="e.g. 300,000"
+                                min="0"
+                                step="100"
+                                aria-required="true"
+                                aria-describedby="amount-error"
+                            >
+                            <span class="currency-symbol">£</span>
+                        </div>
+                        <p class="error-message" id="amount-error" role="alert" aria-live="polite"></p>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="term">Mortgage Term (Years)</label>
+                            <div class="input-wrapper">
+                                <input 
+                                    type="number" 
+                                    id="term" 
+                                    name="term" 
+                                    placeholder="e.g. 25"
+                                    min="1"
+                                    max="50"
+                                    aria-required="true"
+                                    aria-describedby="term-error"
+                                >
+                                <span class="input-suffix">years</span>
+                            </div>
+                            <p class="error-message" id="term-error" role="alert" aria-live="polite"></p>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="rate">Interest Rate (%)</label>
+                            <div class="input-wrapper">
+                                <input 
+                                    type="number" 
+                                    id="rate" 
+                                    name="rate" 
+                                    placeholder="e.g. 5.25"
+                                    min="0"
+                                    max="100"
+                                    step="0.01"
+                                    aria-required="true"
+                                    aria-describedby="rate-error"
+                                >
+                                <span class="input-suffix">%</span>
+                            </div>
+                            <p class="error-message" id="rate-error" role="alert" aria-live="polite"></p>
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="btn-primary">
+                        Calculate Repayments
+                    </button>
+                    
+                    <button type="button" class="btn-secondary" id="clear-btn">
+                        Clear All
+                    </button>
+                </form>
+            </div>
+            
+            <div class="results-section" id="results-section" aria-live="polite">
+                <div class="empty-state">
+                    <img src="https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?w=400&h=300&fit=crop" alt="Empty calculator illustration" class="empty-image">
+                    <h2>Results shown here</h2>
+                    <p>Complete the form and click "calculate repayments" to see what your monthly repayments would be.</p>
+                </div>
+                
+                <div class="results-content" id="results-content" hidden>
+                    <div class="results-header">
+                        <h2>Your Results</h2>
+                    </div>
+                    
+                    <div class="monthly-payment">
+                        <p>Your monthly repayments</p>
+                        <p class="amount" id="monthly-amount">£0.00</p>
+                    </div>
+                    
+                    <div class="total-payment">
+                        <p>Total you'll repay over the term</p>
+                        <p class="amount" id="total-amount">£0.00</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
